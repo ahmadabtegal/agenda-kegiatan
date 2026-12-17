@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b50">
+  <title>Dashboard Agenda | DPMPTSP Kota Tegal</title>
+  <style>
+    :root{--navy:#102b50;--blue:#1e4d80;--gold:#d7ad55;--ink:#1d2a3a;--muted:#6b7788;--line:#e6ebf1;--bg:#f3f6fa;--white:#fff}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Segoe UI,Arial,sans-serif}
+    .hero{background:linear-gradient(120deg,#0c2342,#194a78);color:#fff;padding:28px max(22px,calc((100% - 1180px)/2)) 34px}
+    .brand{display:flex;align-items:center;gap:16px}.brand-logos{display:flex;align-items:center;gap:12px}.brand-logos img{display:block;object-fit:contain;background:#fff;border-radius:10px;padding:5px}.brand-logos .city-logo{width:58px;height:66px}.brand-logos .office-logo{width:142px;height:58px}.brand-copy{min-width:0}.brand-copy .office-name{font-weight:800;letter-spacing:.5px}
+    .eyebrow{font-size:11px;letter-spacing:1.8px;text-transform:uppercase;color:#c7d5e6}.hero h1{font-size:clamp(22px,3vw,34px);margin:7px 0 4px}.hero p{margin:0;color:#d6e0ec;font-size:14px}
+    .wrap{max-width:1180px;margin:-15px auto 50px;padding:0 20px}.toolbar,.panel,.stat{background:var(--white);border:1px solid var(--line);border-radius:15px;box-shadow:0 5px 20px #142b4810}
+    .toolbar{padding:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.toolbar input[type=date],.toolbar input[type=search]{height:42px;border:1px solid #dce3ec;border-radius:9px;padding:0 12px;color:var(--ink);background:#fff;font:inherit}
+    .toolbar input[type=search]{flex:1;min-width:190px}.btn{border:0;border-radius:9px;padding:11px 15px;background:#edf2f8;color:var(--navy);font-weight:650;cursor:pointer}.btn.primary{background:var(--navy);color:#fff}.btn.share{background:#087d53;color:#fff}.btn:hover{filter:brightness(.97)}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.stat{padding:15px 18px}.stat small{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:25px;color:var(--navy);margin-top:5px}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:24px 2px 12px}.section-head h2{font-size:20px;margin:0;color:var(--navy)}.section-head span{font-size:12px;color:var(--muted)}
+    .panel{padding:20px}.agenda-list{display:grid;gap:12px}.event{border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:16px 17px;background:#fff}.event-title-row{display:flex;gap:11px;align-items:flex-start}.event-number{flex:0 0 30px;height:30px;border-radius:9px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800}.event-title-row h3{margin:2px 0 9px}
+    .event-top{display:flex;justify-content:space-between;gap:14px;align-items:start}.event h3{margin:0 0 9px;font-size:16px;line-height:1.45}.time{white-space:nowrap;background:#eef3f9;color:var(--blue);padding:6px 9px;border-radius:7px;font-size:12px;font-weight:700}
+    .meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:13px}.meta span{display:inline-flex;gap:6px;align-items:center}.details{margin-top:12px;padding-top:11px;border-top:1px solid #edf0f4;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;font-size:13px}.details b{display:block;color:#536174;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}.details div{overflow-wrap:anywhere}
+    .empty{text-align:center;padding:38px 15px;color:var(--muted)}.empty strong{display:block;color:var(--navy);margin-bottom:5px}.foot{text-align:center;color:#8792a1;font-size:11px;padding:22px}
+    .status{font-size:11px;color:#6d7a89;margin-left:auto}.status:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#20a36b;margin-right:6px}
+    @media(max-width:650px){.brand{gap:10px}.brand-logos{gap:6px}.brand-logos .city-logo{width:43px;height:50px}.brand-logos .office-logo{width:96px;height:44px}.eyebrow{font-size:9px}.brand-copy .office-name{font-size:12px}.hero{padding:23px 20px 30px}.wrap{padding:0 12px}.toolbar{gap:8px}.toolbar input[type=date]{flex:1;min-width:145px}.toolbar input[type=search]{flex-basis:100%;order:5}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}.stat small{font-size:10px}.event-top{display:block}.time{display:inline-block;margin-bottom:9px}.details{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}}
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="brand">
+      <div class="brand-logos">
+        <img class="city-logo" src="logo-kota-tegal.webp" alt="Lambang Kota Tegal">
+        <img class="office-logo" src="logo-dpmptsp.webp" alt="Logo DPMPTSP">
+      </div>
+      <div class="brand-copy">
+        <div class="eyebrow">Pemerintah Kota Tegal</div>
+        <div class="office-name">DINAS PENANAMAN MODAL DAN<br>PELAYANAN TERPADU SATU PINTU</div>
+      </div>
+    </div>
+    <h1>Dashboard Agenda Kegiatan</h1>
+    <p>Informasi jadwal kegiatan dan agenda kedinasan</p>
+  </header>
+  <main class="wrap">
+    <section class="toolbar" aria-label="Navigasi agenda">
+      <button class="btn" id="prev">‹ Sebelumnya</button>
+      <input type="date" id="datePicker" aria-label="Pilih tanggal">
+      <button class="btn" id="today">Hari Ini</button>
+      <button class="btn" id="tomorrow">Besok</button>
+      <button class="btn" id="next">Berikutnya ›</button>
+      <button class="btn share" id="shareJpg" type="button">↗ Bagikan JPG</button>
+      <input type="search" id="search" placeholder="Cari kegiatan, tempat, atau peserta…">
+      <span class="status" id="status">Memuat data…</span>
+    </section>
+
+    <section class="stats">
+      <div class="stat"><small>AGENDA PADA TANGGAL INI</small><strong id="countToday">—</strong></div>
+      <div class="stat"><small>SELURUH AGENDA TERSIMPAN</small><strong id="countAll">—</strong></div>
+      <div class="stat"><small>TANGGAL DIPILIH</small><strong id="selectedLabel" style="font-size:17px">—</strong></div>
+    </section>
+
+    <div class="section-head"><h2 id="heading">Agenda Hari Ini</h2><span id="updated">Pembaruan otomatis setiap 60 detik</span></div>
+    <section class="panel"><div class="agenda-list" id="agendaList"><div class="empty">Menghubungkan ke sumber data agenda…</div></div></section>
+    <div class="foot">DPMPTSP Kota Tegal · Data bersumber dari jadwal kegiatan resmi</div>
+  </main>
+
+<script>
+  // GANTI dengan URL Web App Apps Script yang berakhiran /exec setelah deployment.
+  const API_URL = 'https://script.google.com/macros/s/AKfycbx5dnZdVD3eu-gAy82wr78OZ40ie3ph2D-niZA2PrTmb0fNcSaP8svS7UO3n5mD8Oeieg/exec';
+  const REFRESH_MS = 60000;
+  let events = [];
+  let selectedDate = localISO(new Date());
+  let lastUpdated = null;
+
+  const $ = id => document.getElementById(id);
+  function localISO(d){const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return `${y}-${m}-${day}`;}
+  function shiftDate(iso,days){const d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+days);return localISO(d);}
+  function formatDate(iso){if(!iso)return '';return new Intl.DateTimeFormat('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Jakarta'}).format(new Date(iso+'T12:00:00'));}
+  function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  function loadData(){
+    if(!API_URL.startsWith('https://script.google.com/')){$('status').textContent='URL API belum diatur';return;}
+    const callback='agendaCallback_'+Date.now();
+    const script=document.createElement('script');
+    const timeout=setTimeout(()=>{cleanup();$('status').textContent='Gagal memuat API';},15000);
+    function cleanup(){clearTimeout(timeout);delete window[callback];script.remove();}
+    window[callback]=data=>{cleanup();if(!data||!data.ok){$('status').textContent='Kesalahan API';return;}
+      events=Array.isArray(data.events)?data.events:[];lastUpdated=new Date();$('status').textContent='Data terhubung';render();
+      $('updated').textContent='Diperbarui '+lastUpdated.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})+' · otomatis 60 detik';
+    };
+    script.onerror=()=>{cleanup();$('status').textContent='Koneksi API gagal';};
+    script.src=API_URL+(API_URL.includes('?')?'&':'?')+'callback='+callback+'&t='+Date.now();
+    document.head.appendChild(script);
+  }
+  function matchesDate(e,date){return e.startDate<=date && e.endDate>=date;}
+  function render(){
+    $('datePicker').value=selectedDate;
+    $('selectedLabel').textContent=new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'short'}).format(new Date(selectedDate+'T12:00:00'));
+    $('countAll').textContent=events.length;
+    const dayEvents=events.filter(e=>matchesDate(e,selectedDate));
+    $('countToday').textContent=dayEvents.length;
+    $('heading').textContent=selectedDate===localISO(new Date())?'Agenda Hari Ini':selectedDate===shiftDate(localISO(new Date()),1)?'Agenda Besok':'Agenda '+formatDate(selectedDate);
+    const q=$('search').value.trim().toLowerCase();
+    const filtered=dayEvents.filter(e=>[e.title,e.place,e.attendees,e.sourceLetter,e.notes].join(' ').toLowerCase().includes(q));
+    const list=$('agendaList');
+    if(!filtered.length){list.innerHTML=`<div class="empty"><strong>${q?'Tidak ditemukan':'Belum ada agenda'}</strong>${q?'Coba kata kunci lain.':'Tidak ada kegiatan yang tercatat pada tanggal ini.'}</div>`;return;}
+    list.innerHTML=filtered.map((e,index)=>`<article class="event">
+      <div class="event-top"><div class="event-title-row"><span class="event-number">${index+1}</span><div><h3>${esc(e.title)}</h3></div></div><span class="time">${esc(e.time||'Waktu belum dicantumkan')}</span></div>
+      <div class="meta"><span>📍 ${esc(e.place||'Tempat belum dicantumkan')}</span>${e.sourceLetter?`<span>✉ ${esc(e.sourceLetter)}</span>`:''}${e.startDate!==e.endDate?`<span>📅 ${esc(e.dateLabel)}</span>`:''}</div>
+      <div class="details">
+        ${e.attendees?`<div><b>Yang hadir</b>${esc(e.attendees)}</div>`:''}
+        ${e.dressCode?`<div><b>Dress code</b>${esc(e.dressCode)}</div>`:''}
+        ${e.notes?`<div style="grid-column:1/-1"><b>Catatan</b>${esc(e.notes)}</div>`:''}
+      </div></article>`).join('');
+  }
+  $('prev').onclick=()=>{selectedDate=shiftDate(selectedDate,-1);render();};
+  $('next').onclick=()=>{selectedDate=shiftDate(selectedDate,1);render();};
+  $('today').onclick=()=>{selectedDate=localISO(new Date());render();};
+  $('tomorrow').onclick=()=>{selectedDate=shiftDate(localISO(new Date()),1);render();};
+  $('datePicker').onchange=e=>{if(e.target.value){selectedDate=e.target.value;render();}};
+  $('search').oninput=render;
+
+  // Membuat poster JPG agenda yang dapat dibagikan melalui menu berbagi perangkat.
+  async function shareAgendaJpg(){
+    const dayEvents = events.filter(e => matchesDate(e, selectedDate));
+    const q = $('search').value.trim().toLowerCase();
+    const items = dayEvents.filter(e =>
+      [e.title,e.place,e.attendees,e.sourceLetter,e.notes].join(' ').toLowerCase().includes(q)
+    );
+
+    if (!items.length) {
+      alert('Tidak ada agenda pada tanggal/kata kunci yang dipilih untuk dibagikan.');
+      return;
+    }
+
+    const btn = $('shareJpg');
+    const original = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Menyiapkan JPG…';
+
+    try {
+      const canvas = document.createElement('canvas');
+      const width = 1200;
+      const pad = 64;
+      const headerH = 210;
+      const rowHeights = items.map(e => {
+        const extra = [e.place,e.attendees,e.dressCode,e.notes].filter(Boolean).length;
+        return 126 + extra * 31 + (String(e.title||'').length > 90 ? 30 : 0);
+      });
+      const height = headerH + rowHeights.reduce((a,b)=>a+b,0) + 100;
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#f3f6fa';
+      ctx.fillRect(0,0,width,height);
+      ctx.fillStyle = '#102b50';
+      ctx.fillRect(0,0,width,headerH);
+
+      async function loadImg(src){
+        return new Promise(resolve=>{
+          const img = new Image();
+          img.onload=()=>resolve(img);
+          img.onerror=()=>resolve(null);
+          img.src=src;
+        });
+      }
+      const [cityLogo, officeLogo] = await Promise.all([
+        loadImg('logo-kota-tegal.webp'),
+        loadImg('logo-dpmptsp.webp')
+      ]);
+
+      function contain(img,x,y,w,h){
+        if(!img)return;
+        const scale=Math.min(w/img.width,h/img.height);
+        const dw=img.width*scale, dh=img.height*scale;
+        ctx.drawImage(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh);
+      }
+
+      ctx.fillStyle='#fff';
+      ctx.fillRect(48,38,94,118);
+      contain(cityLogo,54,43,82,108);
+      ctx.fillRect(160,65,210,66);
+      contain(officeLogo,168,70,194,56);
+
+      ctx.fillStyle='#d7ad55';
+      ctx.font='bold 22px Arial';
+      ctx.fillText('PEMERINTAH KOTA TEGAL',400,70);
+      ctx.fillStyle='#fff';
+      ctx.font='bold 37px Arial';
+      ctx.fillText('AGENDA KEGIATAN DPMPTSP',400,119);
+      ctx.font='22px Arial';
+      ctx.fillStyle='#dce7f3';
+      ctx.fillText(formatDate(selectedDate),400,158);
+
+      let y=headerH+24;
+      items.forEach((e,index)=>{
+        const h=rowHeights[index];
+        ctx.fillStyle='#fff';
+        roundRect(ctx,pad,y,width-pad*2,h-12,18);
+        ctx.fillStyle='#d7ad55';
+        roundRect(ctx,pad,y,8,h-12,4);
+        ctx.fillStyle='#102b50';
+        ctx.beginPath();ctx.arc(pad+38,y+36,20,0,Math.PI*2);ctx.fill();
+        ctx.fillStyle='#fff';ctx.font='bold 20px Arial';ctx.textAlign='center';
+        ctx.fillText(String(index+1),pad+38,y+43);ctx.textAlign='left';
+
+        const left=pad+78;
+        ctx.fillStyle='#102b50';
+        ctx.font='bold 24px Arial';
+        const titleLines=wrapText(ctx,e.title||'Tanpa judul',width-pad-left-180);
+        titleLines.slice(0,2).forEach((line,i)=>ctx.fillText(line,left,y+38+i*29));
+
+        ctx.fillStyle='#1e4d80';
+        ctx.font='bold 19px Arial';
+        ctx.textAlign='right';
+        ctx.fillText(e.time||'Waktu belum dicantumkan',width-pad-24,y+37);
+        ctx.textAlign='left';
+
+        let yy=y+(titleLines.length>1?91:72);
+        const fields=[
+          e.place ? 'Tempat: '+e.place : '',
+          e.attendees ? 'Yang hadir: '+e.attendees : '',
+          e.dressCode ? 'Dress code: '+e.dressCode : '',
+          e.notes ? 'Catatan: '+e.notes : ''
+        ].filter(Boolean);
+        ctx.fillStyle='#58677a';ctx.font='17px Arial';
+        fields.forEach((field)=>{
+          const lines=wrapText(ctx,field,width-pad-left-45);
+          lines.slice(0,2).forEach(line=>{ctx.fillText(line,left,yy);yy+=23;});
+        });
+        y+=h;
+      });
+
+      ctx.fillStyle='#738196';
+      ctx.font='16px Arial';
+      ctx.fillText('DPMPTSP Kota Tegal · Sumber: Jadwal Kegiatan',pad,height-34);
+
+      const blob = await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.92));
+      if(!blob) throw new Error('Gagal membuat gambar JPG.');
+      const file = new File([blob], 'agenda-dpmptsp-'+selectedDate+'.jpg', {type:'image/jpeg'});
+
+      if(navigator.canShare && navigator.canShare({files:[file]}) && navigator.share){
+        await navigator.share({
+          files:[file],
+          title:'Agenda DPMPTSP Kota Tegal',
+          text:'Agenda kegiatan '+formatDate(selectedDate)
+        });
+      } else {
+        const url=URL.createObjectURL(blob);
+        const a=document.createElement('a');
+        a.href=url;a.download=file.name;a.click();
+        setTimeout(()=>URL.revokeObjectURL(url),1500);
+        alert('Gambar JPG sudah diunduh. Silakan lampirkan gambar tersebut di WhatsApp.');
+      }
+    } catch(err) {
+      if(err && err.name!=='AbortError') {
+        console.error(err);
+        alert('Belum berhasil membagikan JPG. Coba lagi atau unduh melalui browser/perangkat lain.');
+      }
+    } finally {
+      btn.disabled=false;
+      btn.textContent=original;
+    }
+  }
+
+  function roundRect(ctx,x,y,w,h,r){
+    ctx.beginPath();
+    ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);
+    ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);
+    ctx.arcTo(x,y,x+w,y,r);ctx.closePath();ctx.fill();
+  }
+  function wrapText(ctx,text,maxWidth){
+    const words=String(text).split(/\\s+/);
+    const lines=[];let line='';
+    words.forEach(word=>{
+      const test=line?line+' '+word:word;
+      if(ctx.measureText(test).width>maxWidth && line){lines.push(line);line=word;}
+      else line=test;
+    });
+    if(line)lines.push(line);
+    return lines;
+  }
+  $('shareJpg').onclick=shareAgendaJpg;
+
+  render();loadData();setInterval(loadData,REFRESH_MS);
+</script>
+</body>
+</html>
